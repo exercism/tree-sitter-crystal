@@ -3453,8 +3453,17 @@
               "value": "["
             },
             {
-              "type": "SYMBOL",
-              "name": "_expression"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "splat"
+                }
+              ]
             },
             {
               "type": "REPEAT",
@@ -3466,8 +3475,17 @@
                     "value": ","
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "_expression"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_expression"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "splat"
+                      }
+                    ]
                   }
                 ]
               }
@@ -7288,7 +7306,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
+            "value": "[A-Za-z_\\u{00a0}-\\u{10ffff}]",
             "flags": "u"
           },
           {
@@ -7313,7 +7331,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[a-z_\\u{00a0}-\\u{10ffff}]",
+            "value": "[A-Za-z_\\u{00a0}-\\u{10ffff}]",
             "flags": "u"
           },
           {

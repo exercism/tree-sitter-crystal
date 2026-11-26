@@ -1,7 +1,9 @@
 const
   const_start = /[\p{Uppercase_Letter}\p{Titlecase_Letter}]/u,
   ident_start = /[a-z_\u{00a0}-\u{10ffff}]/u,
-  ident_part = /[0-9A-Za-z_\u{00a0}-\u{10ffff}]/u
+  ident_part = /[0-9A-Za-z_\u{00a0}-\u{10ffff}]/u,
+  // Instance and class variable names can start with a capital letter: @@COLORS
+  var_ident_start = /[A-Za-z_\u{00a0}-\u{10ffff}]/u
 
 // All the operators that can used as unquoted symbols or in dot calls.
 // A few operators like '&&', '||', and '..' are not included here.
@@ -928,12 +930,13 @@ module.exports = grammar({
 
     array: $ => {
       const of_type = field('of', seq('of', $._bare_type))
+      const element = choice($._expression, $.splat)
 
       return choice(
         seq(
           '[',
-          $._expression,
-          repeat(seq(',', $._expression)),
+          element,
+          repeat(seq(',', element)),
           optional(','),
           ']',
           optional(of_type),
@@ -1665,8 +1668,8 @@ module.exports = grammar({
     identifier_method_call: $ => token(seq(ident_start, repeat(ident_part), /[?!]/)),
     identifier_assign: $ => token(seq(ident_start, repeat(ident_part), /[=]/)),
 
-    instance_var: $ => token(seq('@', ident_start, repeat(ident_part))),
-    class_var: $ => token(seq('@@', ident_start, repeat(ident_part))),
+    instance_var: $ => token(seq('@', var_ident_start, repeat(ident_part))),
+    class_var: $ => token(seq('@@', var_ident_start, repeat(ident_part))),
 
     macro_var: $ => {
       const name = token(seq('%', ident_part, repeat(ident_part)))

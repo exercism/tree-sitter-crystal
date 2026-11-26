@@ -5581,3 +5581,61 @@ loc pragmas
         (literal_content))))
   (loc_pragma_location)
   (loc_pragma_location))
+
+================================================================================
+splat in array literals
+================================================================================
+
+[*'a'..'z']
+[*a, 1, *(b ? c : [] of Int32)]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (array
+    (splat
+      (range
+        (char
+          (literal_content))
+        (operator)
+        (char
+          (literal_content)))))
+  (array
+    (splat
+      (identifier))
+    (integer)
+    (splat
+      (expressions
+        (conditional
+          (identifier)
+          (identifier)
+          (array
+            (constant)))))))
+
+================================================================================
+class and instance variables starting with a capital letter
+================================================================================
+
+@@COLORS = {"a" => 1}
+@Name = 2
+@@COLORS["a"]
+
+--------------------------------------------------------------------------------
+
+(expressions
+  (assign
+    (class_var)
+    (hash
+      (hash_entry
+        (string
+          (literal_content))
+        (integer))))
+  (assign
+    (instance_var)
+    (integer))
+  (index_call
+    (class_var)
+    (operator)
+    (argument_list
+      (string
+        (literal_content)))))
